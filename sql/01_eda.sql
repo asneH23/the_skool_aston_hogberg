@@ -28,38 +28,42 @@ GROUP BY "Utbildningsområde"
 ORDER BY antal_avslagna DESC;
 
 -- d) Antal BEVILJADE ansökningar per utbildningsnamn inom Data/IT
+-- GROUP BY LOWER(TRIM()) för att slå ihop namn med stora och små bokstäver
+-- och mellanslag på slutet. MIN() väljer ett av de ursprungliga namnen att visa.
 
 SELECT
-    "Utbildningsnamn",
+    MIN(TRIM("Utbildningsnamn")) AS utbildningsnamn,
     COUNT(*) AS antal_beviljade
 FROM ansokningar
 WHERE "Beslut" = 'Beviljad'
     AND "Utbildningsområde" = 'Data/IT'
-GROUP BY "Utbildningsnamn"
-ORDER BY antal_beviljade DESC, "Utbildningsnamn";
+GROUP BY LOWER(TRIM("Utbildningsnamn"))
+ORDER BY antal_beviljade DESC, utbildningsnamn;
 
 -- e) Antal AVSLAGNA ansökningar per utbildningsnamn inom Data/IT
+-- Samma rensning av namn som i d.
 
 SELECT
-    "Utbildningsnamn",
+    MIN(TRIM("Utbildningsnamn")) AS utbildningsnamn,
     COUNT(*) AS antal_avslagna
 FROM ansokningar
 WHERE "Beslut" = 'Avslag'
     AND "Utbildningsområde" = 'Data/IT'
-GROUP BY "Utbildningsnamn"
-ORDER BY antal_avslagna DESC, "Utbildningsnamn";
+GROUP BY LOWER(TRIM("Utbildningsnamn"))
+ORDER BY antal_avslagna DESC, utbildningsnamn;
 
 -- f) Antal BEVILJADE ansökningar per utbildningsanordnare
 -- administrativ enhet & utbildningsnamn, inom Data/IT
+-- Samma rensning av namn som i d.
 
 SELECT
     "Utbildningsanordnare administrativ enhet",
-    "Utbildningsnamn",
+    MIN(TRIM("Utbildningsnamn")) AS utbildningsnamn,
     COUNT(*) AS antal_beviljade
 FROM ansokningar
 WHERE "Beslut" = 'Beviljad'
     AND "Utbildningsområde" = 'Data/IT'
-GROUP BY "Utbildningsanordnare administrativ enhet", "Utbildningsnamn"
+GROUP BY "Utbildningsanordnare administrativ enhet", LOWER(TRIM("Utbildningsnamn"))
 ORDER BY antal_beviljade DESC, "Utbildningsanordnare administrativ enhet";
 
 -- g) Topp 5 län efter antal beviljade ansökningar
